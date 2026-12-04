@@ -16,9 +16,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@20
         with:
-          node-version: "24"
+          node-version: "16"
       - run: npm ci
       - run: npm run linter
       - run: npm test
