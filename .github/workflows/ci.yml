@@ -38,6 +38,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          run: npm audit --audit-level=high
+      - run: npm audit --audit-level=high
   
