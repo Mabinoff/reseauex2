@@ -20,9 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm lint
       - run: npm ci
-      - run: npm run linter
+      - run: npm run lint
       - run: npm test
   gitleaks:
     runs-on: ubuntu-latest
@@ -39,4 +38,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm audit --audit-level=high
+  deploy:
+    needs: [test, gitleaks, audit]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "deploy"
   
